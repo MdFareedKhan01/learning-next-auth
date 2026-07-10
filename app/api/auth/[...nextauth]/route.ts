@@ -1,6 +1,6 @@
 import NextAuth from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
-
+import GoogleProvider from "next-auth/providers/google"
 
 const handler = NextAuth({
   providers: [
@@ -12,7 +12,9 @@ const handler = NextAuth({
     },
     //@ts-ignore
     async authorize(credentials, req) {
-      const user = {username: credentials?.username , password: credentials?.password}
+      const username = credentials?.username;
+      const password = credentials?.password;
+      const user = {username , password}
       console.log(user)
       if (user){
         return user
@@ -21,7 +23,10 @@ const handler = NextAuth({
         }
     }
   }),
-
+    GoogleProvider({
+        clientId: "abc123",
+        clientSecret: "secret"
+    })
   ]
 })
 
