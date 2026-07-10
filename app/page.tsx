@@ -1,12 +1,12 @@
-"use client"
-
+import { getServerSession } from "next-auth";
 import { SessionProvider, signIn, signOut, useSession } from "next-auth/react";
 
-export default function Home() {
+export default async function Home() {
+  const session = await getServerSession();
   return (
-    <SessionProvider>
-      <ActualHome></ActualHome>
-    </SessionProvider>
+    <div>
+      {JSON.stringify(session)}
+    </div>
   );
 }
 

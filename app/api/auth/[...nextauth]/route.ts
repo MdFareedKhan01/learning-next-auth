@@ -27,7 +27,8 @@ const handler = NextAuth({
         clientId: "abc123",
         clientSecret: "secret"
     })
-  ]
+  ],
+  secret: process.env.NEXTAUTH_SECRET
 })
 
 export { handler as GET, handler as POST }
