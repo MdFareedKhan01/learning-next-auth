@@ -17,7 +17,11 @@ const handler = NextAuth({
       const user = {username , password}
       console.log(user)
       if (user){
-        return user
+        return {
+          name: "fareed",
+          id: "2026",
+          email: "fareed123@xyz.com"
+        }
       }else{
         return null
         }
